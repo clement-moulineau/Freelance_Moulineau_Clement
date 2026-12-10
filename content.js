@@ -22,7 +22,7 @@ window.SITE_CONTENT = {
     locations: "Bordeaux · Paris · Remote",
     primaryCta: "Me contacter",
     secondaryCta: "Voir mes projets",
-    availability: "Disponible à partir de " & availableFrom,
+    availability: "",
     responseTime: "Réponse sous 24 h",
     portraitCaption: "Des données claires. Des décisions qui avancent.",
     scrollCue: "Découvrir mon approche"
@@ -141,3 +141,5 @@ window.SITE_CONTENT = {
     cookies: "Ce site n’utilise pas de cookies publicitaires ni de mesure d’audience. Les services tiers vers lesquels il renvoie, comme Calendly, peuvent appliquer leurs propres règles de confidentialité."
   }
 };
+
+window.SITE_CONTENT.hero.availability = "Disponible à partir du " + window.SITE_CONTENT.site.availableFrom;
