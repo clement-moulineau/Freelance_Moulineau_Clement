@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mentions légales et politique de confidentialité.">
+  <title>Mentions légales — [PRÉNOM NOM]</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-name>[PRÉNOM NOM]</a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#projets">Projets</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="button button-small button-dark" href="index.html#contact">Me contacter</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="legal-main">
+    <article class="container legal-content">
+      <p class="eyebrow">Informations légales</p>
+      <h1 data-legal="title">Mentions légales</h1>
+      <p class="legal-updated" data-legal="updated"></p>
+      <h2 data-legal="publisherTitle"></h2>
+      <ul id="publisher-list"></ul>
+      <h2 data-legal="hostingTitle"></h2>
+      <ul id="hosting-list"></ul>
+      <h2 data-legal="privacyTitle"></h2>
+      <p data-legal="privacy"></p>
+      <h2 data-legal="cookiesTitle"></h2>
+      <p data-legal="cookies"></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year></span> <span data-name>[PRÉNOM NOM]</span></p>
+      <a href="index.html">Accueil</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const legal = window.SITE_CONTENT.legal;
+      document.querySelectorAll("[data-legal]").forEach(function (element) {
+        element.textContent = legal[element.dataset.legal] || "";
+      });
+      [["publisher-list", legal.publisher], ["hosting-list", legal.hosting]].forEach(function (group) {
+        const list = document.getElementById(group[0]);
+        group[1].forEach(function (value) {
+          const item = document.createElement("li");
+          item.textContent = value.replace("bonjour@example.com", window.SITE_CONTENT.site.email);
+          list.append(item);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
